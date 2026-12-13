@@ -1,14 +1,17 @@
 //! Source-observed component inventory, not an approved release catalog.
 #![forbid(unsafe_code)]
 
-pub const LAUNCHER_BASELINE: &str = "838062ed76ca4c7b491f701bb79c7286e77c0ba6";
+pub const LAUNCHER_BASELINE: &str = "d0b687afb793dad0aebe69ed79eddb0df5551f3f";
 pub const COMPONENTS: &[(&str, &str)] = &[
     ("build", "atto-build"),
     ("compiler", "attoc"),
     ("coverage", "atto-coverage"),
+    ("debug", "atto-debug"),
     ("debugger", "atto-debugger"),
+    ("format", "atto-format"),
     ("gen", "atto-gen"),
     ("index", "atto-index"),
+    ("replay", "atto-replay"),
     ("run", "atto-run"),
     ("runtime", "oreslang-compiler"),
     ("test", "atto-test"),
