@@ -1,0 +1,10 @@
+[package]
+name = "atto-toolchain"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+publish = false
+
+[[bin]]
+name = "atto-toolchain"
+path = "cli/src/main.rs"
