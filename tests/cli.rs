@@ -11,6 +11,9 @@ fn actual_preview() {
     let text = String::from_utf8(out.stdout).unwrap();
     assert!(text.contains("index\tatto-index"));
     assert!(text.contains("build\tatto-build"));
+    assert!(text.contains("debug\tatto-debug"));
+    assert!(text.contains("format\tatto-format"));
+    assert!(text.contains("replay\tatto-replay"));
     assert!(text.contains("not installed or qualified releases"));
 }
 

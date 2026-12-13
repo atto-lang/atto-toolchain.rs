@@ -2,10 +2,10 @@ use atto_toolchain_core::{executable, selection, COMPONENTS};
 
 #[test]
 fn exact_inventory() {
-    assert_eq!(COMPONENTS.len(), 10);
+    assert_eq!(COMPONENTS.len(), 13);
     for (id, bin) in COMPONENTS { assert_eq!(executable(id), Some(*bin)); }
     for pair in COMPONENTS.windows(2) { assert!(pair[0].0 < pair[1].0); }
-    for invalid in ["", "INDEX", "../index", "index-extra", "--all", "debug"] {
+    for invalid in ["", "INDEX", "../index", "index-extra", "--all", "env"] {
         assert_eq!(executable(invalid), None);
     }
 }
@@ -24,4 +24,14 @@ fn finite_selections() {
     }
     for (id, _) in COMPONENTS { assert!(selection(&[id, id]).is_err()); }
     assert!(selection(&["index", "unknown"]).is_err());
+}
+
+#[test]
+fn merged_dispatch_identities_are_distinct_from_aliases() {
+    for (id, executable_name) in [("debug", "atto-debug"), ("debugger", "atto-debugger"), ("format", "atto-format"), ("replay", "atto-replay")] {
+        assert_eq!(executable(id), Some(executable_name));
+    }
+    for id in ["env", "venv", "develop", "help", "install", "toolchain", "commands"] {
+        assert_eq!(executable(id), None);
+    }
 }
