@@ -1,0 +1,15 @@
+schema_version = "1"
+
+[package]
+name = "atto-toolchain"
+version = "0.1.0"
+kind = "cli"
+description = "AttoLang toolchain inventory"
+license = "UNLICENSED"
+
+[package.repository]
+vcs = "git"
+url = "https://github.com/atto-lang/atto-toolchain.rs"
+
+[cli]
+name = "atto-toolchain"
