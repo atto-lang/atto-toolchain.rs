@@ -5,3 +5,10 @@ version = 3
 [[package]]
 name = "atto-toolchain"
 version = "0.1.0"
+dependencies = [
+ "atto-toolchain-core",
+]
+
+[[package]]
+name = "atto-toolchain-core"
+version = "0.1.0"

@@ -1,18 +1,24 @@
 # atto-toolchain.rs
 
-Rust component for Atto compiler/runtime selection. The existing [launcher catalog](https://github.com/atto-lang/atto-cli/blob/main/crates/oreslang-cli/src/components.rs) remains the sole current release admission authority. The [CLI spec](https://github.com/atto-lang/atto-cli-spec.md) owns command contracts.
+Rust-only toolchain inventory and future management component. The launcher remains [atto-cli](https://github.com/atto-lang/atto-cli); [atto-cli-spec.md](https://github.com/atto-lang/atto-cli-spec.md) governs the contracts. Reuse the shared core rather than create a competing resolver.
 
-## Advisory candidate
+## Implemented scaffold
 
 ```sh
-printf 'build\twasm-compiler\nwasm-compiler\t-\n' | cargo run --locked -- plan build
-cargo test --locked
+cargo test --locked --workspace
+cargo run --locked -p atto-toolchain -- components
 ```
 
-`atto-toolchain plan COMPONENT...` reads a bounded, newline-terminated TSV from stdin: component ID, tab, backend dependency ID or dash. Output begins with `advisory-only` and contains the sorted minimal dependency set. No version resolution, authenticating catalog, fetching, installation, cache mutation, or backend execution. Unknown IDs, duplicate inventory rows, missing required backend dependencies, illegal dependency roles and malformed input fail before a plan is printed (exit 2). Repeated requests are idempotent. Build and run require a backend; index may have one; backend IDs have no outgoing dependency. Scope follows the inspected launcher's current restricted catalog, not a general resolver. Current `atto toolchain list/install/import` continue to operate in the launcher, not this candidate.
+The components command displays source-observed IDs and executable names, not installed versions or release availability. The existing launcher owns toolchain list/install/import until catalog and cache extraction is qualified.
 
-## Formal and qualification scope
+The inventory is a snapshot of the public launcher Component enum at commit 838062ed76ca4c7b491f701bb79c7286e77c0ba6, not an independent source of release authority. Future extraction must consume a reviewed exact-version catalog and preserve existing artifact verification and offline semantics. Toolchain owns inventory, compiler/runtime selection and pinned dependency inspection; installation belongs to atto-install.rs. Help, version and preview exit 0; unsupported/invalid requests exit 2. No Python, network, subprocess execution, cache writes or MCP registration.
 
-The closure is the union of requested IDs and their direct dependencies, because every dependency is a backend leaf. It contains the requests and is closed; every other closed superset must contain these dependencies, hence it is uniquely minimal. Independent finite model: 12 dependency graphs x 31 nonempty request sets = 372 worlds; 1,116 assertions passed (minimality, closure, idempotence). Rust tests compare the production candidate against an exhaustive subset oracle; actual Rust execution pending. Cargo lock is a minimal dependency-free candidate, not a receipt of Cargo execution.
+CLI source is at cli/src/main.rs, its Cargo manifest at cli/Cargo.toml and reusable logic in src/lib.rs. Other interfaces are reserved. Private repository metadata uses UNLICENSED pending an explicit license decision. No release or launcher routing change is implied.
 
-Before extraction: reuse the canonical validated catalog, pin exact versions/target/size/digests, qualify backend compatibility via real guest operations, preserve offline and warm-cache behavior, and share the installer transaction implementation with atto-install.rs. Zed remains the package dependency authority; no second resolver or independent trust root. No release registration pending qualification.
+Follow [organization governance](https://github.com/atto-lang/.github/blob/main/AGENTS.md).
+
+## Advisory dependency-plan extension (stacked)
+
+`atto-toolchain plan COMPONENT...` accepts a bounded TSV of component/dependency pairs on stdin. Each row is ID, tab, dependency ID or dash; build/run require a backend, index may use one; all other rows are dependency leaves. The command rejects duplicate requests, validates the entire inventory and prints the sorted minimal closure with an advisory-only header. The reusable closure treats duplicate requests idempotently as sets; the CLI uses the foundation selection contract to reject duplicate user input. There is no authentication, release selection, download or installation.
+
+The initial source inventory is shared with the foundation; no second component table. Formal bounded model: 12 graphs x 31 nonempty request sets = 372 worlds, 1,116 independent reference assertions; Rust subset oracle added but not executed. The plan is uniquely minimal because dependencies are backend leaves. Qualification still requires exact native tests and an authenticated shared catalog integration. See [installer #1](https://github.com/atto-lang/atto-install.rs/pull/1).

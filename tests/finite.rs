@@ -1,4 +1,4 @@
-use atto_toolchain::plan;
+use atto_toolchain_core::plan;
 #[test]
 fn finite_dependency_closure_matches_independent_subset_oracle() {
     // Each world includes three consumer rows and two backend rows.
