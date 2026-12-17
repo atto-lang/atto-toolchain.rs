@@ -36,3 +36,6 @@ pub fn selection<'a>(ids: &'a [&'a str]) -> Result<Vec<(&'a str, &'static str)>,
     }
     Ok(result)
 }
+
+mod planner;
+pub use planner::plan;

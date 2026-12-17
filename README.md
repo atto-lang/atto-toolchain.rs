@@ -18,3 +18,11 @@ CLI source is at cli/src/main.rs, its Cargo manifest at cli/Cargo.toml and reusa
 Follow [organization governance](https://github.com/atto-lang/.github/blob/main/AGENTS.md).
 
 The thirteen recognized managed identities now include debug, format and replay. Env/venv/develop are local launcher routes, not managed catalog IDs. The snapshot remains advisory until shared-core dependency extraction is qualified.
+
+## Advisory dependency-plan extension (stacked)
+
+`atto-toolchain plan COMPONENT...` accepts a bounded TSV of component/dependency pairs on stdin. Each row is ID, tab, dependency ID or dash; build/run require a backend, index may use one; all other rows are dependency leaves. The command rejects duplicate requests, validates the entire inventory and prints the sorted minimal closure with an advisory-only header. The reusable closure treats duplicate requests idempotently as sets; the CLI uses the foundation selection contract to reject duplicate user input. There is no authentication, release selection, download or installation.
+
+The initial source inventory is shared with the foundation; no second component table. Formal bounded model: 12 graphs x 31 nonempty request sets = 372 worlds, 1,116 independent reference assertions; Rust subset oracle added but not executed. The plan is uniquely minimal because dependencies are backend leaves. Qualification still requires exact native tests and an authenticated shared catalog integration. See [installer #1](https://github.com/atto-lang/atto-install.rs/pull/1).
+
+The bounded dependency-closure oracle now covers 36 valid dependency graphs and all 127 nonempty request subsets over seven identities (4,572 worlds); all candidate subsets are checked for minimality. It distinguishes compiler, wasm-compiler and runtime even if executable names overlap. Independent debug is included. This is a host-side advisory closure contract, not installer qualification.

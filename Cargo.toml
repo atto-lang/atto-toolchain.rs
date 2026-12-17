@@ -14,3 +14,7 @@ resolver = "2"
 [[test]]
 name = "contracts"
 path = "tests/contracts.rs"
+
+[[test]]
+name = "finite"
+path = "tests/finite.rs"
